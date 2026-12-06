@@ -1,0 +1,376 @@
+{
+  "states": [
+    {
+      "slug": "odisha",
+      "name": "Odisha",
+      "context": "Home state; we buy directly from sesame-growing districts and supply mills, traders and sweet makers across Bhubaneswar, Cuttack, Balasore, Bhadrak and Sambalpur.",
+      "logistics": "Same-day or next-day truck dispatch within the state from our base at Gabarghata.",
+      "uses": "Til is central to Odia festival food, from til pitha to Makar Sankranti sweets, and to local oil ghanis."
+    },
+    {
+      "slug": "west-bengal",
+      "name": "West Bengal",
+      "context": "Kolkata's wholesale markets and oil mills across Howrah, Hooghly and North 24 Parganas are a natural neighbour market for us.",
+      "logistics": "Road transport over NH-16 reaches Kolkata quickly; Kolkata and Haldia ports handle export consolidation.",
+      "uses": "Sesame goes into Bengali sweets such as tilkut and til-er naru and into mustard–til oil blends."
+    },
+    {
+      "slug": "gujarat",
+      "name": "Gujarat",
+      "context": "Gujarat has India's largest sesame processing and hulling industry, around Rajkot, Unjha, Gondal, Ahmedabad and Mundra.",
+      "logistics": "Full truck loads by road, or rail rakes for large contracts, to processors and exporters in Saurashtra and Kutch.",
+      "uses": "Processors here clean, hull and re-export sesame, and also buy natural red and brown seed for oil."
+    },
+    {
+      "slug": "maharashtra",
+      "name": "Maharashtra",
+      "context": "We supply wholesalers and food processors in Mumbai, Pune, Nagpur and Nashik.",
+      "logistics": "Truck dispatch across central India, with Nagpur as a convenient transit point; JNPT (Nhava Sheva) for export.",
+      "uses": "Til-gul for Makar Sankranti, chikki makers in Lonavala and bakery chains create steady demand."
+    },
+    {
+      "slug": "tamil-nadu",
+      "name": "Tamil Nadu",
+      "context": "Tamil Nadu is India's biggest gingelly (nallennai) oil market, with mills in Erode, Kangeyam, Virudhunagar, Salem and Chennai.",
+      "logistics": "Road and rail dispatch along the east coast corridor through Andhra Pradesh to Chennai and western Tamil Nadu.",
+      "uses": "Red and brown sesame are preferred for traditional wood-pressed (marachekku) gingelly oil."
+    },
+    {
+      "slug": "andhra-pradesh",
+      "name": "Andhra Pradesh",
+      "context": "We serve oil mills and traders in Visakhapatnam, Vijayawada, Guntur and Rajahmundry.",
+      "logistics": "Short road route along the east coast; Visakhapatnam and Kakinada ports for export cargo.",
+      "uses": "Sesame oil is used in Andhra pickles and cooking, and sesame in nuvvula laddu and chikki."
+    },
+    {
+      "slug": "rajasthan",
+      "name": "Rajasthan",
+      "context": "Traders and gajak / rewari makers in Jaipur, Jodhpur, Kota and Beawar buy sesame in bulk before the winter season.",
+      "logistics": "Full truck loads to Jaipur and other mandis; orders are planned ahead of the winter peak.",
+      "uses": "Beawar and Jaipur gajak, til papdi and rewari use large volumes of sesame from October to February."
+    },
+    {
+      "slug": "uttar-pradesh",
+      "name": "Uttar Pradesh",
+      "context": "We supply wholesalers in Kanpur, Lucknow, Agra, Varanasi and Meerut.",
+      "logistics": "Truck dispatch via Jharkhand and Bihar to UP's wholesale markets.",
+      "uses": "Rewari, gajak and til laddoo makers create heavy seasonal demand, especially around Makar Sankranti and Lohri."
+    }
+  ],
+  "cities": [
+    {
+      "slug": "mumbai",
+      "name": "Mumbai",
+      "state": "Maharashtra",
+      "context": "Mumbai's Vashi APMC and Masjid Bunder trade houses handle large volumes of sesame for food brands, exporters and wholesalers.",
+      "logistics": "Truck dispatch to Navi Mumbai and Bhiwandi warehouses; JNPT (Nhava Sheva) for export consolidation.",
+      "uses": "Food brands, bakery chains and sweet makers buy cleaned sesame round the year."
+    },
+    {
+      "slug": "delhi",
+      "name": "Delhi",
+      "state": "Delhi NCR",
+      "context": "Delhi's Khari Baoli and Naya Bazar are among India's largest wholesale markets for seeds and dry fruits.",
+      "logistics": "Full truck loads to Delhi NCR; onward distribution to Haryana and Punjab.",
+      "uses": "Gajak, rewari and winter sweets drive strong demand from October to January."
+    },
+    {
+      "slug": "kolkata",
+      "name": "Kolkata",
+      "state": "West Bengal",
+      "context": "Kolkata is our closest metro market, served by Burrabazar traders and oil mills around Howrah.",
+      "logistics": "Short road route via NH-16; Kolkata and Haldia ports for export.",
+      "uses": "Tilkut, til-er naru and oil blends create steady demand, peaking at Poush Sankranti."
+    },
+    {
+      "slug": "chennai",
+      "name": "Chennai",
+      "state": "Tamil Nadu",
+      "context": "Chennai's Kothawal Chavadi and Koyambedu wholesale markets and gingelly oil brands buy natural sesame in bulk.",
+      "logistics": "Road and rail along the east coast corridor; Chennai port for export.",
+      "uses": "Gingelly (nallennai) oil for cooking and temple use keeps demand high all year."
+    },
+    {
+      "slug": "bengaluru",
+      "name": "Bengaluru",
+      "state": "Karnataka",
+      "context": "Bengaluru's food processors, health-food brands and APMC Yeshwanthpur traders are regular sesame buyers.",
+      "logistics": "Truck dispatch via Andhra Pradesh; consolidated loads for multiple buyers on request.",
+      "uses": "Ellu (sesame) is used in Sankranti ellu-bella mixes, chutney powders and cold-pressed oils."
+    },
+    {
+      "slug": "hyderabad",
+      "name": "Hyderabad",
+      "state": "Telangana",
+      "context": "Hyderabad's Begum Bazaar and Osmangunj traders, pickle makers and oil mills buy red and brown sesame.",
+      "logistics": "Road dispatch through Andhra Pradesh to Hyderabad and Secunderabad.",
+      "uses": "Sesame oil for pickles, nuvvula podi and sweets like nuvvula laddu."
+    },
+    {
+      "slug": "ahmedabad",
+      "name": "Ahmedabad",
+      "state": "Gujarat",
+      "context": "Ahmedabad is a key trading and processing hub for sesame in Gujarat.",
+      "logistics": "Full truck loads or rail to Ahmedabad and Naroda / Vatva industrial areas; Mundra port for export.",
+      "uses": "Hulling units, chikki makers and exporters buy natural seed for processing."
+    },
+    {
+      "slug": "rajkot",
+      "name": "Rajkot",
+      "state": "Gujarat",
+      "context": "Rajkot and nearby Gondal are at the heart of Saurashtra's sesame trade and processing.",
+      "logistics": "Bulk truck dispatch to Rajkot, Gondal and Jamnagar; Mundra and Kandla ports nearby.",
+      "uses": "Processors sort, hull and export sesame; natural red and brown seed is bought for oil and blending."
+    },
+    {
+      "slug": "surat",
+      "name": "Surat",
+      "state": "Gujarat",
+      "context": "Surat's wholesale grocery market and snack manufacturers buy cleaned sesame regularly.",
+      "logistics": "Road dispatch via Maharashtra; Hazira port for export.",
+      "uses": "Farsan and namkeen makers use sesame in snacks and seasonal sweets for Uttarayan."
+    },
+    {
+      "slug": "pune",
+      "name": "Pune",
+      "state": "Maharashtra",
+      "context": "Pune's Market Yard traders and food manufacturers are steady sesame buyers.",
+      "logistics": "Truck dispatch through central India to Pune and Chakan.",
+      "uses": "Til-gul, chikki and bakery products drive demand, with a peak in January."
+    },
+    {
+      "slug": "jaipur",
+      "name": "Jaipur",
+      "state": "Rajasthan",
+      "context": "Jaipur's wholesale traders and gajak makers buy large volumes of sesame every winter.",
+      "logistics": "Full truck loads to Jaipur's mandis, planned ahead of the winter season.",
+      "uses": "Gajak, til papdi and til laddoo are Jaipur specialities."
+    },
+    {
+      "slug": "indore",
+      "name": "Indore",
+      "state": "Madhya Pradesh",
+      "context": "Indore's Siyaganj market is central India's major trading hub for seeds and grocery.",
+      "logistics": "Truck dispatch through Chhattisgarh to Indore.",
+      "uses": "Namkeen and sweet makers buy sesame for snacks and Sankranti sweets."
+    },
+    {
+      "slug": "kanpur",
+      "name": "Kanpur",
+      "state": "Uttar Pradesh",
+      "context": "Kanpur's wholesale grain and seed traders distribute sesame across Uttar Pradesh.",
+      "logistics": "Truck dispatch via Jharkhand and Bihar to Kanpur.",
+      "uses": "Rewari and gajak makers create heavy winter demand."
+    },
+    {
+      "slug": "bhubaneswar",
+      "name": "Bhubaneswar",
+      "state": "Odisha",
+      "context": "Bhubaneswar and Cuttack are our home-state markets for wholesalers, oil ghanis and sweet makers.",
+      "logistics": "Same-day or next-day truck dispatch from Gabarghata.",
+      "uses": "Til for pitha, laddoo and Makar Sankranti; local oil ghanis use red sesame."
+    },
+    {
+      "slug": "visakhapatnam",
+      "name": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "context": "Visakhapatnam's traders, oil mills and exporters buy sesame for local use and export.",
+      "logistics": "Short road route along the coast; Visakhapatnam port for export containers.",
+      "uses": "Sesame oil, nuvvula laddu and chikki keep local demand steady."
+    },
+    {
+      "slug": "erode",
+      "name": "Erode",
+      "state": "Tamil Nadu",
+      "context": "Erode and nearby Kangeyam have a cluster of gingelly oil mills that buy natural sesame in bulk.",
+      "logistics": "Rail or truck dispatch to Erode and western Tamil Nadu.",
+      "uses": "Red and brown sesame are preferred for wood-pressed gingelly oil."
+    }
+  ],
+  "countries": [
+    {
+      "slug": "uae",
+      "name": "UAE",
+      "region": "Middle East",
+      "context": "Dubai and Sharjah are re-export hubs that distribute Indian sesame across the Gulf, Iran, Africa and Central Asia.",
+      "logistics": "Containers from Mundra, Nhava Sheva or Kolkata to Jebel Ali; one of the shortest sea routes from India.",
+      "uses": "Tahini, halva, bakery and re-export trading."
+    },
+    {
+      "slug": "saudi-arabia",
+      "name": "Saudi Arabia",
+      "region": "Middle East",
+      "context": "Saudi Arabia imports sesame for tahini, halawa and bakery products.",
+      "logistics": "Containers to Jeddah or Dammam from Indian west-coast ports.",
+      "uses": "Tahini, halawa, breads and sweets."
+    },
+    {
+      "slug": "oman",
+      "name": "Oman",
+      "region": "Middle East",
+      "context": "Muscat and Sohar importers supply sesame to bakeries and food processors.",
+      "logistics": "Containers to Sohar or Salalah, a short sea route from Mundra.",
+      "uses": "Bakery, sweets and tahini."
+    },
+    {
+      "slug": "turkey",
+      "name": "Turkey",
+      "region": "Middle East & Europe",
+      "context": "Turkey is a large sesame importer for tahini, helva and simit.",
+      "logistics": "Containers to Mersin or Istanbul via the Suez route.",
+      "uses": "Tahin, helva, simit and bakery."
+    },
+    {
+      "slug": "egypt",
+      "name": "Egypt",
+      "region": "Africa",
+      "context": "Egyptian processors import sesame for tahina and halawa.",
+      "logistics": "Containers to Alexandria or Port Said.",
+      "uses": "Tahina, halawa and bakery."
+    },
+    {
+      "slug": "greece",
+      "name": "Greece",
+      "region": "Europe",
+      "context": "Greek food processors buy sesame for tahini, halva and pasteli bars.",
+      "logistics": "Containers to Piraeus or Thessaloniki.",
+      "uses": "Tahini, halva and pasteli."
+    },
+    {
+      "slug": "china",
+      "name": "China",
+      "region": "East Asia",
+      "context": "China is the world's largest sesame importer, buying for oil, paste and food processing.",
+      "logistics": "Containers to Qingdao, Tianjin or Shanghai from Kolkata, Visakhapatnam or west-coast ports.",
+      "uses": "Sesame oil, sesame paste (zhimajiang) and confectionery."
+    },
+    {
+      "slug": "japan",
+      "name": "Japan",
+      "region": "East Asia",
+      "context": "Japanese buyers have strict quality requirements and use sesame in oil, goma paste and seasonings.",
+      "logistics": "Containers to Tokyo, Yokohama, Kobe or Nagoya.",
+      "uses": "Goma oil, goma paste, furikake and seasonings."
+    },
+    {
+      "slug": "south-korea",
+      "name": "South Korea",
+      "region": "East Asia",
+      "context": "Korean importers buy sesame for chamgireum (sesame oil) and seasoning.",
+      "logistics": "Containers to Busan or Incheon.",
+      "uses": "Sesame oil, roasted sesame and seasoning."
+    },
+    {
+      "slug": "taiwan",
+      "name": "Taiwan",
+      "region": "East Asia",
+      "context": "Taiwanese processors import sesame for oil and black-and-brown sesame products.",
+      "logistics": "Containers to Kaohsiung or Keelung.",
+      "uses": "Sesame oil, paste and bakery."
+    },
+    {
+      "slug": "vietnam",
+      "name": "Vietnam",
+      "region": "South-East Asia",
+      "context": "Vietnam imports sesame for local food use and processing.",
+      "logistics": "Containers to Ho Chi Minh City (Cat Lai) or Hai Phong.",
+      "uses": "Sesame oil, sweets and snacks."
+    },
+    {
+      "slug": "malaysia",
+      "name": "Malaysia",
+      "region": "South-East Asia",
+      "context": "Malaysian importers and bakeries buy sesame for food manufacturing.",
+      "logistics": "Containers to Port Klang or Penang, a short route from India's east coast.",
+      "uses": "Bakery, snacks and sesame oil."
+    },
+    {
+      "slug": "indonesia",
+      "name": "Indonesia",
+      "region": "South-East Asia",
+      "context": "Indonesia's food industry imports sesame for bakery and snacks.",
+      "logistics": "Containers to Jakarta (Tanjung Priok) or Surabaya.",
+      "uses": "Bakery, onde-onde and snacks."
+    },
+    {
+      "slug": "singapore",
+      "name": "Singapore",
+      "region": "South-East Asia",
+      "context": "Singapore traders import sesame for food service and regional re-export.",
+      "logistics": "Containers to Singapore, a hub for onward shipping in the region.",
+      "uses": "Food service, bakery and re-export."
+    },
+    {
+      "slug": "bangladesh",
+      "name": "Bangladesh",
+      "region": "South Asia",
+      "context": "Bangladesh buys sesame for oil and sweets, with quick access from eastern India.",
+      "logistics": "By road through Petrapole–Benapole land port, or by sea to Chattogram.",
+      "uses": "Sesame oil, til sweets and snacks."
+    },
+    {
+      "slug": "nepal",
+      "name": "Nepal",
+      "region": "South Asia",
+      "context": "Nepalese traders buy sesame for oil, sweets and festival food.",
+      "logistics": "By road through Raxaul–Birgunj or Jogbani–Biratnagar border points.",
+      "uses": "Til laddoo for Maghe Sankranti, sesame oil and snacks."
+    },
+    {
+      "slug": "sri-lanka",
+      "name": "Sri Lanka",
+      "region": "South Asia",
+      "context": "Sri Lankan importers buy sesame (thala) for oil and sweets.",
+      "logistics": "Containers to Colombo, a short sea route from India.",
+      "uses": "Thala guli sweets and sesame oil."
+    },
+    {
+      "slug": "usa",
+      "name": "USA",
+      "region": "Americas",
+      "context": "US food manufacturers, bakeries and tahini makers import sesame in volume.",
+      "logistics": "Containers to New York / New Jersey, Houston or Los Angeles / Long Beach.",
+      "uses": "Bakery (bun topping), tahini, snacks and ethnic foods."
+    },
+    {
+      "slug": "canada",
+      "name": "Canada",
+      "region": "Americas",
+      "context": "Canadian importers and bakeries buy sesame for food manufacturing and ethnic grocery.",
+      "logistics": "Containers to Vancouver, Montreal or Toronto via Halifax.",
+      "uses": "Bakery, tahini and ethnic foods."
+    },
+    {
+      "slug": "uk",
+      "name": "United Kingdom",
+      "region": "Europe",
+      "context": "UK bakeries, food brands and ethnic grocery wholesalers import sesame.",
+      "logistics": "Containers to Felixstowe, Southampton or London Gateway.",
+      "uses": "Bakery, tahini, snacks and ethnic grocery."
+    },
+    {
+      "slug": "germany",
+      "name": "Germany",
+      "region": "Europe",
+      "context": "German food processors and health-food brands import sesame.",
+      "logistics": "Containers to Hamburg or Bremerhaven.",
+      "uses": "Bakery, muesli, bars and organic food."
+    },
+    {
+      "slug": "netherlands",
+      "name": "Netherlands",
+      "region": "Europe",
+      "context": "Rotterdam is Europe's main entry port for seeds, with traders supplying the whole EU.",
+      "logistics": "Containers to Rotterdam for onward EU distribution.",
+      "uses": "EU distribution, bakery and tahini."
+    },
+    {
+      "slug": "russia",
+      "name": "Russia",
+      "region": "Europe & Central Asia",
+      "context": "Russian importers buy sesame for bakery and halva.",
+      "logistics": "Containers to St. Petersburg or Novorossiysk, or via the INSTC route.",
+      "uses": "Halva, bakery and snacks."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "slides": [
+    {
+      "image": "/images/sesame-field.svg",
+      "alt": "Sesame crop in Odisha",
+      "eyebrow": "From Odisha's Fields to the World's Tables",
+      "heading": "Red & Brown Sesame Seeds, direct from Odisha",
+      "sub": "Manufacturer · Supplier · Wholesaler · Exporter",
+      "button_link": "products.html",
+      "button_label": "Explore products"
+    },
+    {
+      "image": "/images/red-sesame-seeds.svg",
+      "alt": "Red sesame seeds",
+      "eyebrow": "Red Sesame Seeds",
+      "heading": "Deep red natural sesame for oil mills & sweet makers",
+      "sub": "Purity up to 99.95% · 25 / 50 kg packing",
+      "button_link": "red-sesame-seeds.html",
+      "button_label": "View Red Sesame"
+    },
+    {
+      "image": "/images/brown-sesame-seeds.svg",
+      "alt": "Brown sesame seeds",
+      "eyebrow": "Brown Sesame Seeds",
+      "heading": "Golden-brown sesame with a rich, nutty taste",
+      "sub": "Cleaned · Graded · Export ready",
+      "button_link": "brown-sesame-seeds.html",
+      "button_label": "View Brown Sesame"
+    },
+    {
+      "image": "/images/sesame-jute-bag.svg",
+      "alt": "Export packing",
+      "eyebrow": "Export to 22+ countries",
+      "heading": "Bulk supply across India, containers worldwide",
+      "sub": "UAE · China · Japan · USA · UK · Europe",
+      "button_link": "markets.html",
+      "button_label": "See market areas"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "image": "/images/red-sesame-seeds.svg",
+      "title": "Red sesame seeds"
+    },
+    {
+      "image": "/images/brown-sesame-seeds.svg",
+      "title": "Brown sesame seeds"
+    },
+    {
+      "image": "/images/brown-red-sesame-seeds.svg",
+      "title": "Brown & red sesame seeds"
+    },
+    {
+      "image": "/images/red-sesame-bowl.svg",
+      "title": "Red sesame, cleaned lot"
+    },
+    {
+      "image": "/images/brown-sesame-bowl.svg",
+      "title": "Brown sesame, cleaned lot"
+    },
+    {
+      "image": "/images/sesame-jute-bag.svg",
+      "title": "50 kg export packing"
+    },
+    {
+      "image": "/images/sesame-field.svg",
+      "title": "Sesame crop in the field"
+    }
+  ]
+}

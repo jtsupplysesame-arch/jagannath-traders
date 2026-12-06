@@ -1,0 +1,146 @@
+# Admin panel settings (Sveltia CMS). Edits are saved as commits to GitHub; Vercel then rebuilds the website.
+backend:
+  name: github
+  repo: jtsupplysesame-arch/jagannath-traders
+  branch: main
+
+media_folder: static/images
+public_folder: /images
+site_url: https://www.thejagannathtraders.com
+display_url: https://www.thejagannathtraders.com
+locale: en
+
+collections:
+  - name: settings
+    label: "1. Contact & Social links"
+    files:
+      - name: settings
+        label: "Contact, address, social links, slogan"
+        file: content/settings.json
+        format: json
+        fields:
+          - { label: "Business name", name: name, widget: string }
+          - { label: "Slogan", name: slogan, widget: string }
+          - { label: "Phone (as shown on website)", name: phone, widget: string, hint: "Example: +91-9937373304" }
+          - { label: "WhatsApp number (digits only, with country code)", name: whatsapp_number, widget: string, hint: "Example: 919937373304" }
+          - { label: "Address", name: address, widget: string }
+          - { label: "Google Maps link", name: maps_link, widget: string }
+          - { label: "Instagram page link", name: instagram, widget: string }
+          - { label: "Facebook page link", name: facebook, widget: string }
+          - { label: "Website address", name: site_url, widget: string, hint: "Do not change unless the domain changes" }
+          - { label: "Footer credit (Developed and Marketed by ...)", name: footer_credit, widget: string, required: false }
+
+  - name: products
+    label: "2. Products"
+    files:
+      - name: products
+        label: "Products and descriptions"
+        file: content/products.json
+        format: json
+        fields:
+          - label: "Products"
+            name: items
+            widget: list
+            label_singular: "Product"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Product name", name: name, widget: string }
+              - { label: "Page name (slug)", name: slug, widget: string, hint: "Part of the page address. Do not change for existing products." }
+              - { label: "Tag line (small label)", name: chip, widget: string }
+              - { label: "Main photo", name: img, widget: image }
+              - { label: "Second photo", name: bowl, widget: image }
+              - { label: "Short description", name: short, widget: text }
+              - { label: "Description paragraphs", name: body, widget: list, field: { label: Paragraph, name: paragraph, widget: text } }
+              - { label: "Common uses", name: uses, widget: list, field: { label: Use, name: use, widget: string } }
+              - { label: "SEO keywords", name: kw, widget: list, field: { label: Keyword, name: keyword, widget: string } }
+      - name: specs
+        label: "Specification table (shown on all products)"
+        file: content/specs.json
+        format: json
+        fields:
+          - label: "Rows"
+            name: items
+            widget: list
+            summary: "{{fields.label}}: {{fields.value}}"
+            fields:
+              - { label: "Name", name: label, widget: string }
+              - { label: "Value", name: value, widget: string }
+
+  - name: markets
+    label: "3. Market area pages"
+    files:
+      - name: markets
+        label: "States, cities and countries"
+        file: content/markets.json
+        format: json
+        fields:
+          - label: "Indian states"
+            name: states
+            widget: list
+            label_singular: "State"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Name", name: name, widget: string }
+              - { label: "Page name (slug)", name: slug, widget: string, hint: "Small letters, use - instead of spaces. Example: tamil-nadu" }
+              - { label: "About this market", name: context, widget: text }
+              - { label: "Delivery / logistics", name: logistics, widget: text }
+              - { label: "How sesame is used here", name: uses, widget: text }
+          - label: "Indian cities"
+            name: cities
+            widget: list
+            label_singular: "City"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "City name", name: name, widget: string }
+              - { label: "Page name (slug)", name: slug, widget: string, hint: "Small letters, use - instead of spaces. Example: navi-mumbai" }
+              - { label: "State", name: state, widget: string }
+              - { label: "About this market", name: context, widget: text }
+              - { label: "Delivery / logistics", name: logistics, widget: text }
+              - { label: "How sesame is used here", name: uses, widget: text }
+          - label: "Countries"
+            name: countries
+            widget: list
+            label_singular: "Country"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Country name", name: name, widget: string }
+              - { label: "Page name (slug)", name: slug, widget: string, hint: "Small letters, use - instead of spaces. Example: south-africa" }
+              - { label: "Region", name: region, widget: string, hint: "Example: Middle East, Europe, East Asia, South-East Asia, South Asia, Americas, Africa" }
+              - { label: "About this market", name: context, widget: text }
+              - { label: "Shipping / logistics", name: logistics, widget: text }
+              - { label: "How sesame is used here", name: uses, widget: text }
+
+  - name: media
+    label: "4. Banner & Gallery"
+    files:
+      - name: banner
+        label: "Home page banner slides"
+        file: content/banner.json
+        format: json
+        fields:
+          - label: "Slides"
+            name: slides
+            widget: list
+            label_singular: "Slide"
+            summary: "{{fields.heading}}"
+            fields:
+              - { label: "Background photo", name: image, widget: image }
+              - { label: "Photo description", name: alt, widget: string }
+              - { label: "Small heading", name: eyebrow, widget: string }
+              - { label: "Big heading", name: heading, widget: string }
+              - { label: "Sub text", name: sub, widget: string }
+              - { label: "Button text", name: button_label, widget: string }
+              - { label: "Button goes to (page)", name: button_link, widget: string, hint: "Example: products.html or contact.html" }
+      - name: gallery
+        label: "Gallery photos"
+        file: content/gallery.json
+        format: json
+        fields:
+          - label: "Photos"
+            name: items
+            widget: list
+            label_singular: "Photo"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Photo", name: image, widget: image }
+              - { label: "Caption", name: title, widget: string }

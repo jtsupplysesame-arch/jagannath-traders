@@ -1,0 +1,6 @@
+{
+  "buildCommand": "python3 build/build_site.py",
+  "outputDirectory": "public",
+  "framework": null,
+  "cleanUrls": false
+}
