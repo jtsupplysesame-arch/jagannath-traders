@@ -1,26 +1,8 @@
 {
   "slides": [
     {
-      "image": "/images/sesame-field.svg",
-      "alt": "Sesame crop in Odisha",
-      "eyebrow": "From Odisha's Fields to the World's Tables",
-      "heading": "Red & Brown Sesame Seeds, direct from Odisha",
-      "sub": "Manufacturer · Supplier · Wholesaler · Exporter",
-      "button_link": "products.html",
-      "button_label": "Explore products"
-    },
-    {
-      "image": "/images/red-sesame-seeds.svg",
-      "alt": "Red sesame seeds",
-      "eyebrow": "Red Sesame Seeds",
-      "heading": "Deep red natural sesame for oil mills & sweet makers",
-      "sub": "Purity up to 99.95% · 25 / 50 kg packing",
-      "button_link": "red-sesame-seeds.html",
-      "button_label": "View Red Sesame"
-    },
-    {
-      "image": "/images/brown-sesame-seeds.svg",
-      "alt": "Brown sesame seeds",
+      "image": "/images/banner-brown.jpg",
+      "alt": "Brown sesame seeds in a wooden spoon",
       "eyebrow": "Brown Sesame Seeds",
       "heading": "Golden-brown sesame with a rich, nutty taste",
       "sub": "Cleaned · Graded · Export ready",
@@ -28,10 +10,28 @@
       "button_label": "View Brown Sesame"
     },
     {
-      "image": "/images/sesame-jute-bag.svg",
-      "alt": "Export packing",
-      "eyebrow": "Export to 22+ countries",
-      "heading": "Bulk supply across India, containers worldwide",
+      "image": "/images/banner-red.jpg",
+      "alt": "Red sesame seeds in a wooden bowl",
+      "eyebrow": "Red Sesame Seeds",
+      "heading": "Deep red natural sesame for oil mills & sweet makers",
+      "sub": "Purity up to 99.95% · 25 / 50 kg packing",
+      "button_link": "red-sesame-seeds.html",
+      "button_label": "View Red Sesame"
+    },
+    {
+      "image": "/images/banner-brown-red.jpg",
+      "alt": "Brown and red sesame seeds",
+      "eyebrow": "Brown & Red Sesame Seeds",
+      "heading": "Mixed brown & red sesame, made for bulk oil milling",
+      "sub": "Economical · Natural · Bulk loads",
+      "button_link": "brown-and-red-sesame-seeds.html",
+      "button_label": "View Brown & Red"
+    },
+    {
+      "image": "/images/banner-export.jpg",
+      "alt": "Cargo ship and port crane with export routes from Odisha across the world map",
+      "eyebrow": "Exporter to 22+ countries",
+      "heading": "From Odisha to the world, container by container",
       "sub": "UAE · China · Japan · USA · UK · Europe",
       "button_link": "markets.html",
       "button_label": "See market areas"

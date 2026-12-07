@@ -1,32 +1,36 @@
 {
   "items": [
     {
-      "image": "/images/red-sesame-seeds.svg",
-      "title": "Red sesame seeds"
-    },
-    {
-      "image": "/images/brown-sesame-seeds.svg",
+      "image": "/images/gallery-brown-spoon.jpg",
       "title": "Brown sesame seeds"
     },
     {
-      "image": "/images/brown-red-sesame-seeds.svg",
-      "title": "Brown & red sesame seeds"
+      "image": "/images/gallery-red-bowl.jpg",
+      "title": "Red sesame seeds"
     },
     {
-      "image": "/images/red-sesame-bowl.svg",
+      "image": "/images/gallery-red-heap.jpg",
       "title": "Red sesame, cleaned lot"
     },
     {
-      "image": "/images/brown-sesame-bowl.svg",
-      "title": "Brown sesame, cleaned lot"
+      "image": "/images/gallery-bag-front.jpg",
+      "title": "JT sesame seed, 50 kg export bag"
     },
     {
-      "image": "/images/sesame-jute-bag.svg",
-      "title": "50 kg export packing"
+      "image": "/images/gallery-bag-export.jpg",
+      "title": "Export-quality packing"
     },
     {
-      "image": "/images/sesame-field.svg",
-      "title": "Sesame crop in the field"
+      "image": "/images/gallery-truck.jpg",
+      "title": "Loaded truck, ready for dispatch"
+    },
+    {
+      "image": "/images/gallery-godown-machine.jpg",
+      "title": "Godown with cleaning and grading line"
+    },
+    {
+      "image": "/images/gallery-godown-stock.jpg",
+      "title": "Godown stocked with bags"
     }
   ]
 }
