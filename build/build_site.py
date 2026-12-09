@@ -23,10 +23,56 @@ _S = load("settings")
 SITE = _S["site_url"].rstrip("/")
 NAME = _S["name"]
 SLOGAN = _S["slogan"]
-PHONE = _S["phone"]
-WA_NUM = re.sub(r"\D", "", _S["whatsapp_number"])
-PHONE_PLAIN = "+" + WA_NUM
-WA = "https://wa.me/" + WA_NUM
+_C = load("contact")
+EMAIL = _C["email"]
+CONTACTS = {
+    "india": dict(label="India", phone=_C["india_phone"], wa=re.sub(r"\D", "", _C["india_whatsapp"])),
+    "intl": dict(label="International", phone=_C["intl_phone"], wa=re.sub(r"\D", "", _C["intl_whatsapp"])),
+}
+for _d in CONTACTS.values():
+    _d["tel"] = "+" + re.sub(r"\D", "", _d["phone"])
+    _d["url"] = "https://wa.me/" + _d["wa"]
+CTX, BOTH = "india", True
+
+
+def set_ctx(c):
+    """c = 'india' or 'intl' for market pages (one number); None for general pages (both numbers shown, India is the default)."""
+    global PHONE, WA_NUM, PHONE_PLAIN, WA, CTX, BOTH
+    BOTH = c is None
+    CTX = c or "india"
+    d = CONTACTS[CTX]
+    PHONE, WA_NUM, PHONE_PLAIN, WA = d["phone"], d["wa"], d["tel"], d["url"]
+
+
+set_ctx(None)
+
+
+def phones_text():
+    if BOTH:
+        return f"India: {CONTACTS['india']['phone']} · International: {CONTACTS['intl']['phone']}"
+    return PHONE
+
+
+def topline_phones():
+    cs = ["india", "intl"] if BOTH else [CTX]
+    return "".join(f'<a href="tel:{CONTACTS[c]["tel"]}">{CONTACTS[c]["label"]}: {CONTACTS[c]["phone"]}</a>' for c in cs)
+
+
+def footer_contacts():
+    cs = ["india", "intl"] if BOTH else [CTX]
+    out = ""
+    for c in cs:
+        d = CONTACTS[c]
+        out += (f'<li><a href="tel:{d["tel"]}">{d["label"]}: {d["phone"]}</a></li>'
+                f'<li><a href="{d["url"]}" target="_blank" rel="noopener">WhatsApp {d["label"]}: {d["phone"]}</a></li>')
+    return out + f'<li><a href="mailto:{EMAIL}">{EMAIL}</a></li>'
+
+
+def wa_btns(text="WhatsApp", msg=""):
+    q = ("?text=" + msg) if msg else ""
+    if BOTH:
+        return "".join(f'<a class="btn btn-wa" href="{CONTACTS[c]["url"]}{q}" target="_blank" rel="noopener">{ICON_WA}{text} {CONTACTS[c]["label"]}</a>' for c in ("india", "intl"))
+    return f'<a class="btn btn-wa" href="{WA}{q}" target="_blank" rel="noopener">{ICON_WA}{text} {PHONE}</a>'
 ADDRESS = _S["address"]
 INSTAGRAM = _S["instagram"]
 FACEBOOK = _S["facebook"]
@@ -97,7 +143,7 @@ def head(title, desc, keywords, path, extra_ld=None):
 def header(active):
     links = "".join(
         f'<a href="{h}"{CUR if h == active else ""}>{t}</a>' for h, t in NAV)
-    return f'''<div class="topline"><div class="wrap"><div class="tl-left"><a href="tel:{PHONE_PLAIN}">{PHONE}</a><span>{ADDRESS}</span></div>
+    return f'''<div class="topline"><div class="wrap"><div class="tl-left">{topline_phones()}<span>{ADDRESS}</span></div>
 <div class="tl-right">Manufacturer · Supplier · Wholesaler · Exporter</div></div></div>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="index.html"><img src="images/logo.png" alt="{NAME} logo" width="96" height="87"><span><b>{NAME}</b><small>Sesame seeds · Odisha, India</small></span></a>
@@ -126,7 +172,7 @@ def footer():
 <div class="social"><a href="{WA}" target="_blank" rel="noopener">{ICON_WA}WhatsApp</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">{ICON_IG}Instagram</a><a href="{FACEBOOK}" target="_blank" rel="noopener">{ICON_FB}Facebook</a></div></div>
 <div><h4>Products</h4><ul>{prod}<li><a href="products.html">All products</a></li></ul></div>
 <div><h4>Markets</h4><ul>{mk}</ul></div>
-<div><h4>Contact</h4><ul><li><a href="tel:{PHONE_PLAIN}">{PHONE}</a></li><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp: {PHONE}</a></li><li><a href="{MAPS}" target="_blank" rel="noopener">{ADDRESS}</a></li><li><a href="contact.html">Send an enquiry</a></li></ul></div>
+<div><h4>Contact</h4><ul>{footer_contacts()}<li><a href="{MAPS}" target="_blank" rel="noopener">{ADDRESS}</a></li><li><a href="contact.html">Send an enquiry</a></li></ul></div>
 </div>
 <div class="f-bottom"><span>© <span data-year>2026</span> {NAME}. All rights reserved.</span><span>{"Developed and Marketed by <b>" + esc(CREDIT) + "</b>" if CREDIT else ""}</span></div>
 </div></footer>
@@ -153,17 +199,19 @@ def active_for(path):
 
 ORG_LD = {
     "@context": "https://schema.org", "@type": "Organization", "name": NAME, "slogan": SLOGAN,
-    "url": SITE + "/", "logo": SITE + "/images/logo.png", "telephone": PHONE,
+    "url": SITE + "/", "logo": SITE + "/images/logo.png", "telephone": CONTACTS["india"]["phone"], "email": EMAIL,
     "address": {"@type": "PostalAddress", "addressLocality": "Gabarghata", "addressRegion": "Odisha", "postalCode": "756087", "addressCountry": "IN"},
     "sameAs": [INSTAGRAM, FACEBOOK],
-    "contactPoint": {"@type": "ContactPoint", "telephone": PHONE, "contactType": "sales", "availableLanguage": ["English", "Hindi", "Odia"]},
+    "contactPoint": [
+        {"@type": "ContactPoint", "telephone": CONTACTS["india"]["phone"], "email": EMAIL, "contactType": "sales", "areaServed": "IN", "name": "India (Domestic)", "availableLanguage": ["English", "Hindi", "Odia"]},
+        {"@type": "ContactPoint", "telephone": CONTACTS["intl"]["phone"], "email": EMAIL, "contactType": "sales", "areaServed": "Worldwide", "name": "International (Export)", "availableLanguage": ["English", "Hindi"]}],
 }
 
 
 def cta_band(title="Need a price for your next lot?", text="Share the product, quantity and delivery location on WhatsApp. We reply with price, specification and dispatch time."):
     return f'''<section class="band section"><div class="wrap cta">
 <div class="stack"><p class="eyebrow">Get a quotation</p><h2>{title}</h2><p class="lead">{text}</p></div>
-<div class="btn-row"><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{ICON_WA}WhatsApp {PHONE}</a><a class="btn btn-ghost" href="contact.html">Enquiry form</a></div>
+<div class="btn-row">{wa_btns()}<a class="btn btn-ghost" href="contact.html">Enquiry form</a></div>
 </div></section>
 '''
 
@@ -243,7 +291,7 @@ def build_home():
 <p class="slogan">{SLOGAN}</p>
 <p class="lead" style="margin-top:1rem">{NAME} is a manufacturer, supplier, wholesaler and exporter of natural sesame seeds. We clean, grade and pack every lot to your specification and ship by truck across India and by container worldwide.</p>
 <div class="roles"><span>Manufacturer</span><span>Supplier</span><span>Wholesaler</span><span>Exporter</span></div>
-<div class="btn-row"><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{ICON_WA}Get a quote on WhatsApp</a><a class="btn btn-ghost" href="products.html">View products</a></div>
+<div class="btn-row">{wa_btns("Get a quote on WhatsApp")}<a class="btn btn-ghost" href="products.html">View products</a></div>
 </div>
 <div class="photo"><img src="images/red-sesame-seeds.svg" alt="Close-up of natural red sesame seeds">
 <div class="spec-tag"><b>Red Sesame Seeds · typical lot</b><span>Purity</span><span>99.5 / 0.5</span><span>Moisture</span><span>6% max</span><span>Origin</span><span>Odisha, India</span><span>Packing</span><span>25 / 50 kg bags</span></div></div>
@@ -310,7 +358,7 @@ def build_about():
             ("Location", ADDRESS), ("Supply", "Bulk and wholesale: truck loads in India, containers for export"),
             ("Packing", "25 kg / 50 kg PP or jute bags; private label available"),
             ("Markets", "All major Indian states and cities; Middle East, Asia, Europe and the Americas"),
-            ("Phone / WhatsApp", PHONE)]
+            ("Phone / WhatsApp", phones_text()), ("Email", EMAIL)]
     table = '<div class="table-wrap"><table class="spec">' + "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows) + "</table></div>"
     body = page_hero(' › <span>Company Profile</span>', "About us", f"Company profile of {NAME}",
                      f"{SLOGAN}. A sesame seed business rooted in Odisha, supplying buyers across India and overseas.") + f'''
@@ -391,7 +439,7 @@ def build_products():
 <h2>About this product</h2>{"".join(f"<p>{b}</p>" for b in p["body"])}
 <h2>Common uses</h2><ul>{uses}</ul>
 <h2>Specification</h2>{spec_table()}
-<div class="btn-row" style="margin-top:.5rem"><a class="btn btn-wa" href="{WA}?text={esc('Hello, I need a quote for ' + p['name'])}" target="_blank" rel="noopener">{ICON_WA}Get {p["name"]} price</a></div>
+<div class="btn-row" style="margin-top:.5rem">{wa_btns("Get price:", esc("Hello, I need a quote for " + p["name"]))}</div>
 <h2>Other products</h2><div class="tags">{other_links}</div>
 </div></div></section>
 <section class="section" style="padding-top:0"><div class="wrap"><div class="section-head"><p class="eyebrow">Supply locations</p><h2>{p["name"]} Manufacturer, Wholesaler, Supplier &amp; Exporter by location</h2></div>{location_keywords(p)}</div></section>
@@ -423,16 +471,19 @@ def build_contact():
                      "Call or WhatsApp us, or fill in the form. The form prepares your enquiry as a WhatsApp message so it reaches us directly.") + f'''
 <section class="section"><div class="wrap contact-grid">
 <div class="c-card">
-<div class="c-row"><span class="label">Phone &amp; WhatsApp</span><span class="val"><span>{PHONE}</span><button class="copy notranslate" type="button" data-copy="{PHONE}">Copy</button></span></div>
+<div class="c-row"><span class="label">India (Domestic): phone &amp; WhatsApp</span><span class="val"><span>{CONTACTS["india"]["phone"]}</span><button class="copy notranslate" type="button" data-copy="{CONTACTS["india"]["phone"]}">Copy</button></span></div>
+<div class="c-row"><span class="label">International: phone &amp; WhatsApp</span><span class="val"><span>{CONTACTS["intl"]["phone"]}</span><button class="copy notranslate" type="button" data-copy="{CONTACTS["intl"]["phone"]}">Copy</button></span></div>
+<div class="c-row"><span class="label">Email</span><span class="val"><span>{EMAIL}</span><button class="copy notranslate" type="button" data-copy="{EMAIL}">Copy</button></span></div>
 <div class="c-row"><span class="label">Address</span><span class="val"><span>{ADDRESS}</span></span><a href="{MAPS}" target="_blank" rel="noopener" style="color:var(--gold-ink);font-weight:600">Open in Google Maps →</a></div>
 <div class="c-row"><span class="label">Business</span><span>Manufacturer, Supplier, Wholesaler &amp; Exporter of sesame seeds</span></div>
-<div class="btn-row"><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{ICON_WA}Chat on WhatsApp</a></div>
+<div class="btn-row">{wa_btns("Chat on WhatsApp")}</div>
 <div class="c-row"><span class="label">Follow us</span><div class="social"><a href="{INSTAGRAM}" target="_blank" rel="noopener">{ICON_IG}Instagram</a><a href="{FACEBOOK}" target="_blank" rel="noopener">{ICON_FB}Facebook</a><a href="{WA}" target="_blank" rel="noopener">{ICON_WA}WhatsApp</a></div></div>
 </div>
-<form class="enquiry c-card" data-wa="{WA_NUM}" novalidate>
+<form class="enquiry c-card" data-wa="{WA_NUM}" data-wa-india="{CONTACTS["india"]["wa"]}" data-wa-intl="{CONTACTS["intl"]["wa"]}" novalidate>
 <h2 class="full" style="font-size:1.6rem">Enquiry form</h2>
 <label>Your name<input id="f-name" name="name" required autocomplete="name" placeholder="e.g. Ahmed Al Mansoori"></label>
 <label>Company<input id="f-company" name="company" autocomplete="organization" placeholder="e.g. Gulf Foods LLC"></label>
+<label>Enquiring from<select id="f-region" name="region"><option value="india">India</option><option value="intl">Another country</option></select></label>
 <label>Country / city<input id="f-country" name="country" required placeholder="e.g. Dubai, UAE"></label>
 <label>Product<select id="f-product" name="product">{products}<option>Not sure yet</option></select></label>
 <label class="full">Quantity<input id="f-qty" name="qty" placeholder="e.g. 2 × 20 ft containers, or 10 MT"></label>
@@ -444,7 +495,7 @@ def build_contact():
 '''
     ld = [dict(ORG_LD, **{"@type": "LocalBusiness"})]
     page("contact.html", f"Contact {NAME} | Sesame Seeds Supplier, Gabarghata, Odisha",
-         f"Contact Jagannath Traders for red and brown sesame seeds. Phone / WhatsApp {PHONE}. Address: {ADDRESS}.",
+         f"Contact Jagannath Traders for red and brown sesame seeds. India: {CONTACTS['india']['phone']}, International: {CONTACTS['intl']['phone']}. Email {EMAIL}. Address: {ADDRESS}.",
          ["contact sesame seeds supplier", "sesame seeds supplier Odisha contact", "Jagannath Traders phone"], body, ld)
 
 
@@ -475,6 +526,7 @@ def build_market_pages():
     built = []
     for i, m in enumerate(all_items):
         n = m["name"]
+        set_ctx("intl" if m["kind"] == "country" else "india")
         path = market_slug(m["kind"], m["slug"])
         if m["kind"] == "country":
             kws = [f"red sesame seeds exporter to {n}", f"brown sesame seeds exporter to {n}", f"sesame seeds supplier in {n}",
@@ -543,7 +595,7 @@ def build_market_pages():
 <div class="fact"><b>Products</b><span>Red, Brown, and Brown &amp; Red sesame seeds</span></div>
 <div class="fact"><b>Minimum order</b><span>{"One 20 ft container (approx. 18–19 MT)" if m["kind"]=="country" else "One truck load; trial lots on request"}</span></div>
 <div class="fact"><b>{"Shipping" if m["kind"]=="country" else "Delivery"}</b><span>{m["log"]}</span></div>
-<div class="fact"><b>Contact</b><span>Phone / WhatsApp {PHONE}</span></div>
+<div class="fact"><b>Contact</b><span>Phone / WhatsApp {PHONE}<br>{EMAIL}</span></div>
 </div>
 </div></section>
 
@@ -565,6 +617,7 @@ def build_market_pages():
 ''' + cta_band(f"Buying sesame seeds {where}?", f"Tell us the grade, quantity and delivery point {where}. We reply on WhatsApp with price and dispatch time.")
         page(path, title, desc, kws, body, ld)
         built.append(path)
+    set_ctx(None)
     return built
 
 

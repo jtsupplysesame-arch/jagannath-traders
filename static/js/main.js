@@ -1,6 +1,6 @@
 /* Jagannath Traders — site script: menu, language translator, gallery lightbox, enquiry form, copy buttons */
 (function () {
-  var WHATSAPP = "919937373304"; /* fallback; the form carries its own number in data-wa */
+  var WHATSAPP = "919434111367"; /* fallback; the form carries its own number in data-wa */
 
   /* mobile menu */
   var menuBtn = document.querySelector(".menu-btn");
@@ -173,7 +173,8 @@
         f.get("qty") ? "Quantity: " + f.get("qty") : "",
         f.get("message") ? "Details: " + f.get("message") : ""
       ].filter(Boolean).join("\n");
-      var url = "https://wa.me/" + (form.getAttribute("data-wa") || WHATSAPP) + "?text=" + encodeURIComponent(lines);
+      var num = (f.get("region") === "intl" ? form.getAttribute("data-wa-intl") : form.getAttribute("data-wa-india")) || form.getAttribute("data-wa") || WHATSAPP;
+      var url = "https://wa.me/" + num + "?text=" + encodeURIComponent(lines);
       var out = form.querySelector(".form-result");
       out.hidden = false;
       out.querySelector("a").href = url;

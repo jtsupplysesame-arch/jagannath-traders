@@ -21,14 +21,22 @@ collections:
         fields:
           - { label: "Business name", name: name, widget: string }
           - { label: "Slogan", name: slogan, widget: string }
-          - { label: "Phone (as shown on website)", name: phone, widget: string, hint: "Example: +91-9937373304" }
-          - { label: "WhatsApp number (digits only, with country code)", name: whatsapp_number, widget: string, hint: "Example: 919937373304" }
           - { label: "Address", name: address, widget: string }
           - { label: "Google Maps link", name: maps_link, widget: string }
           - { label: "Instagram page link", name: instagram, widget: string }
           - { label: "Facebook page link", name: facebook, widget: string }
           - { label: "Website address", name: site_url, widget: string, hint: "Do not change unless the domain changes" }
           - { label: "Footer credit (Developed and Marketed by ...)", name: footer_credit, widget: string, required: false }
+      - name: contact
+        label: "Phone, WhatsApp and email (India / International)"
+        file: content/contact.json
+        format: json
+        fields:
+          - { label: "India (Domestic): phone as shown", name: india_phone, widget: string, hint: "Example: +91-9434111367. Shown on state and city pages." }
+          - { label: "India (Domestic): WhatsApp number (digits only, with country code)", name: india_whatsapp, widget: string, hint: "Example: 919434111367" }
+          - { label: "International: phone as shown", name: intl_phone, widget: string, hint: "Example: +91-9439594624. Shown on country pages." }
+          - { label: "International: WhatsApp number (digits only, with country code)", name: intl_whatsapp, widget: string, hint: "Example: 919439594624" }
+          - { label: "Email", name: email, widget: string, hint: "Shown on contact page, footer and Google data" }
 
   - name: products
     label: "2. Products"
